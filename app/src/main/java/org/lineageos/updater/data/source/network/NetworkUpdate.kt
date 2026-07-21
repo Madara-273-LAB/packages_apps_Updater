@@ -33,7 +33,7 @@ data class NetworkUpdate(
     @SerialName("version") val version: String,
     @SerialName("md5") val md5: String? = null,
     @SerialName("buildtype") val buildType: String? = null,
-    // Lunaris additional metadata
+    // Matrixx additional metadata
     @SerialName("maintainer") val maintainer: String? = null,
     @SerialName("oem") val oem: String? = null,
     @SerialName("device") val device: String? = null,

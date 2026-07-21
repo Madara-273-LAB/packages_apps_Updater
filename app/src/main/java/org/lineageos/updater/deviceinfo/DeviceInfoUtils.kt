@@ -12,13 +12,13 @@ import com.android.settingslib.DeviceInfoUtils as SettingsLibDeviceInfoUtils
 object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
 
     private const val PROP_AB_DEVICE = "ro.build.ab_update"
-    private const val PROP_ALLOW_MAJOR_UPGRADES = "lunaris.updater.allow_major_upgrades"
+    private const val PROP_ALLOW_MAJOR_UPGRADES = "matrixx.updater.allow_major_upgrades"
     private const val PROP_BUILD_DATE = "ro.build.date.utc"
     private const val PROP_BUILD_VERSION = "ro.crdroid.build.version"
-    private const val PROP_DEVICE = "ro.lunaris.device"
+    private const val PROP_DEVICE = "ro.matrixx.device"
     private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
     private const val PROP_PRODUCT_NAME = "ro.product.name"
-    private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lunaris.updater.allow_downgrading"
+    private const val PROP_UPDATER_ALLOW_DOWNGRADING = "matrixx.updater.allow_downgrading"
     private const val PROP_UPDATE_RECOVERY = "persist.vendor.recovery_update"
 
     // Read-only
