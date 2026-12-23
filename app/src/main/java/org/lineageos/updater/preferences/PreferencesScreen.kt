@@ -57,6 +57,7 @@ private fun PreferencesContent(
         batteryMonitor.currentBatteryState
     )
     val autoDelete by repository.autoDeleteFlow.collectAsStateWithLifecycle(true)
+    val autoDownload by repository.autoDownloadFlow.collectAsStateWithLifecycle(false)
     val streamUpdates by repository.streamUpdatesFlow.collectAsStateWithLifecycle(true)
     val checkInterval by repository.checkIntervalFlow.collectAsStateWithLifecycle(CheckInterval.default)
     val meteredNetworkWarning by repository.meteredNetworkWarningFlow.collectAsStateWithLifecycle(
@@ -66,6 +67,10 @@ private fun PreferencesContent(
     var recoveryUpdateEnabled by remember { mutableStateOf(repository.getRecoveryUpdateEnabled()) }
 
     val autoUpdatesCheckSummary = stringResource(R.string.menu_auto_updates_check_summary)
+    val autoDownloadSummary = stringResource(
+        if (periodicCheckEnabled) R.string.menu_auto_download_summary
+        else R.string.menu_auto_download_summary_disabled
+    )
     val autoDeleteUpdatesSummary = stringResource(R.string.menu_auto_delete_updates_summary)
     val streamUpdatesSummary = stringResource(R.string.menu_stream_updates_summary)
     val meteredNetworkWarningSummary = stringResource(R.string.menu_metered_network_warning_summary)
@@ -114,6 +119,16 @@ private fun PreferencesContent(
     }
 
     Category(title = stringResource(R.string.pref_category_download_install)) {
+        SwitchPreference(object : SwitchPreferenceModel {
+            override val title = stringResource(R.string.menu_auto_download)
+            override val summary = { autoDownloadSummary }
+            override val changeable = { periodicCheckEnabled }
+            override val checked = { autoDownload && periodicCheckEnabled }
+            override val onCheckedChange: (Boolean) -> Unit = { value ->
+                coroutineScope.launch { repository.setAutoDownload(value) }
+            }
+        })
+
         if (isABDevice) {
             SwitchPreference(object : SwitchPreferenceModel {
                 override val title = stringResource(R.string.menu_stream_updates)
