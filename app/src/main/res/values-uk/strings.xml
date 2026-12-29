@@ -49,4 +49,8 @@
     <string name="blocked_update_dialog_message">Це оновлення не можна інсталювати за допомогою штатного оновлювача.  Будь ласка, прочитайте <xliff:g id="info_url">%1$s</xliff:g> для отримання додаткової інформації.</string>
     <string name="new_updates_channel_title">Нові оновлення</string>
     <string name="ongoing_channel_title">Поточні завантаження</string>
+    <string name="download_waiting_wifi_notification">Очікування Wi-Fi</string>
+    <string name="menu_auto_download">Автозавантаження через Wi-Fi</string>
+    <string name="menu_auto_download_summary">Автоматично завантажувати оновлення через безлімітний Wi-Fi. Коли встановлювати, вирішуєте ви.</string>
+    <string name="menu_auto_download_summary_disabled">Щоб це працювало, увімкніть періодичну перевірку оновлень</string>
 </resources>
